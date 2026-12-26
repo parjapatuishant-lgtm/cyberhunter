@@ -17,13 +17,14 @@ RESET = "\033[0m"
 def print_banner() -> None:
     print(
         f"""{CYAN}{BOLD}
-    ____     __                __     __  __            __
-   /  _/____/ /_  ____ _____  / /_   / / / /_  ______  / /____  _____
-   / // ___/ __ \\/ __ `/ __ \\/ __/  / /_/ / / / / __ \\/ __/ _ \\/ ___/
- _/ /(__  ) / / / /_/ / / / / /_   / __  / /_/ / / / / /_/  __/ /
-/___/____/_/ /_/\\__,_/_/ /_/\\__/  /_/ /_/\\__,_/_/ /_/\\__/\\___/_/
-    Ishant Hunter — Authorized Security & Recon Scanner v1.0
-{RESET}{DIM}[!] Use only on targets you own or have explicit written authorization to test.{RESET}\n"""
+   ______      __              __  __            __
+  / ____/_  __/ /_  ___  _____/ / / /_  ______  / /____  _____
+ / /   / / / / __ \\/ _ \\/ ___/ /_/ / / / / __ \\/ __/ _ \\/ ___/
+/ /___/ /_/ / /_/ /  __/ /  / __  / /_/ / / / / /_/  __/ /
+\\____/\\__, /_.___/\\___/_/  /_/ /_/\\__,_/_/ /_/\\__/\\___/_/
+     /____/
+{RESET}{YELLOW}{BOLD}  >>> ISHANT HUNTER — Authorized Security & Recon Scanner v1.0 <<<{RESET}
+{DIM}[!] Use only on targets you own or have explicit written authorization to test.{RESET}\n"""
     )
 
 
