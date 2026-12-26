@@ -8,19 +8,25 @@ from urllib.parse import urlparse
 
 from .modules.dns_recon import recon_dns
 from .modules.header_auditor import audit_headers
+from .modules.path_recon import scan_paths
 from .modules.port_scanner import parse_ports, scan_ports
+from .modules.rdap_lookup import lookup_rdap
 from .modules.reporter import (
     print_banner,
     print_dns_report,
     print_headers_report,
+    print_paths_report,
     print_ports_report,
+    print_rdap_report,
     print_ssl_report,
     print_subdomains_report,
+    print_tech_report,
     save_html_report,
     save_json_report,
 )
 from .modules.ssl_auditor import audit_ssl
 from .modules.subdomain_hunter import hunt_subdomains
+from .modules.tech_detector import detect_tech
 
 
 def _extract_host(target: str) -> str:
@@ -42,10 +48,12 @@ def build_parser() -> argparse.ArgumentParser:
         p.add_argument("--quiet", action="store_true", help="Suppress ASCII banner")
 
     # Full scan
-    p_scan = subparsers.add_parser("scan", help="Run full authorized recon & audit (DNS, SSL, Headers, Ports)")
+    p_scan = subparsers.add_parser("scan", help="Run full authorized recon & audit (DNS, SSL, Headers, Tech, Ports)")
     p_scan.add_argument("target", help="Target domain, IP, or URL")
     p_scan.add_argument("--ports", help="Port spec (e.g. 22,80,443,8000-8080)")
     p_scan.add_argument("--subdomains", action="store_true", help="Also run passive subdomain enumeration (crt.sh)")
+    p_scan.add_argument("--paths", action="store_true", help="Also probe common security/sensitive endpoints")
+    p_scan.add_argument("--rdap", action="store_true", help="Also run RDAP/WHOIS domain lookup")
     add_export_flags(p_scan)
 
     # Ports
@@ -78,6 +86,21 @@ def build_parser() -> argparse.ArgumentParser:
     p_sub.add_argument("--limit", type=int, default=100, help="Max subdomains to return (default: 100)")
     p_sub.add_argument("--no-resolve", action="store_true", help="Skip live DNS resolution check")
     add_export_flags(p_sub)
+
+    # RDAP / WHOIS
+    p_rdap = subparsers.add_parser("rdap", help="WHOIS / RDAP domain registration lookup")
+    p_rdap.add_argument("target", help="Target root domain")
+    add_export_flags(p_rdap)
+
+    # Tech Detector
+    p_tech = subparsers.add_parser("tech", help="Fingerprint web server, CDN, and frontend stack")
+    p_tech.add_argument("target", help="Target URL or domain")
+    add_export_flags(p_tech)
+
+    # Path Recon
+    p_paths = subparsers.add_parser("paths", help="Probe common security and sensitive web endpoints")
+    p_paths.add_argument("target", help="Target base URL or domain")
+    add_export_flags(p_paths)
 
     return parser
 
@@ -123,6 +146,21 @@ def main(argv: Optional[List[str]] = None) -> int:
         report["results"]["subdomains"] = res
         print_subdomains_report(res)
 
+    elif args.command == "rdap":
+        res = lookup_rdap(host)
+        report["results"]["rdap"] = res
+        print_rdap_report(res)
+
+    elif args.command == "tech":
+        res = detect_tech(args.target)
+        report["results"]["tech"] = res
+        print_tech_report(res)
+
+    elif args.command == "paths":
+        res = scan_paths(args.target)
+        report["results"]["paths"] = res
+        print_paths_report(res)
+
     elif args.command == "scan":
         dns_res = recon_dns(host)
         report["results"]["dns"] = dns_res
@@ -136,10 +174,24 @@ def main(argv: Optional[List[str]] = None) -> int:
         report["results"]["headers"] = hdr_res
         print_headers_report(hdr_res)
 
+        tech_res = detect_tech(args.target)
+        report["results"]["tech"] = tech_res
+        print_tech_report(tech_res)
+
         ports = parse_ports(args.ports)
         port_res = scan_ports(host, ports=ports)
         report["results"]["ports"] = port_res
         print_ports_report(port_res)
+
+        if args.rdap:
+            rdap_res = lookup_rdap(host)
+            report["results"]["rdap"] = rdap_res
+            print_rdap_report(rdap_res)
+
+        if args.paths:
+            path_res = scan_paths(args.target)
+            report["results"]["paths"] = path_res
+            print_paths_report(path_res)
 
         if args.subdomains:
             sub_res = hunt_subdomains(host)

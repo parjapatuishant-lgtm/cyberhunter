@@ -39,3 +39,21 @@ Queries Certificate Transparency logs (`crt.sh`) and verifies live DNS resolutio
 cyberhunter subdomains example.com --limit 50
 cyberhunter subdomains example.com --no-resolve
 ```
+
+## 7. WHOIS / RDAP Lookup (`rdap`)
+Queries domain registration, registrar, expiration dates, and nameservers via RDAP.
+```bash
+cyberhunter rdap example.com
+```
+
+## 8. Technology Stack Detector (`tech`)
+Fingerprints web servers, CDNs, hosting providers, CMS, and frontend frameworks.
+```bash
+cyberhunter tech https://example.com
+```
+
+## 9. Sensitive Path & Endpoint Recon (`paths`)
+Probes common security/sensitive endpoints (`robots.txt`, `.well-known/security.txt`, `.git/HEAD`, `.env`, `swagger.json`, etc.).
+```bash
+cyberhunter paths https://example.com
+```

@@ -70,3 +70,27 @@ class TestCyberHunter(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+from cyberhunter.modules.path_recon import DEFAULT_PATHS
+from cyberhunter.modules.tech_detector import fingerprint_response
+
+
+class TestNewModules(unittest.TestCase):
+    def test_fingerprint_response(self):
+        headers = {"Server": "GitHub.com", "X-GitHub-Request-Id": "12345"}
+        html = '<html><head><meta name="generator" content="Vite"></head><body><script type="module"></script></body></html>'
+        techs = fingerprint_response(headers, html)
+        names = {t["name"] for t in techs}
+        self.assertIn("GitHub Pages", names)
+        self.assertIn("Vite", names)
+
+    def test_default_paths_includes_security_txt(self):
+        self.assertIn(".well-known/security.txt", DEFAULT_PATHS)
+        self.assertIn("robots.txt", DEFAULT_PATHS)
+
+    def test_new_cli_subcommands(self):
+        parser = build_parser()
+        for cmd in ("rdap", "tech", "paths"):
+            args = parser.parse_args([cmd, "example.com"])
+            self.assertEqual(args.command, cmd)

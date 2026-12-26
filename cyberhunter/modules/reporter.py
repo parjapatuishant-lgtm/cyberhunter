@@ -131,3 +131,38 @@ def save_html_report(report: Dict[str, Any], path: str) -> None:
 """
     Path(path).write_text(content, encoding="utf-8")
     print(f"{GREEN}[+] HTML report saved to {path}{RESET}")
+
+
+def print_rdap_report(data: Dict[str, Any]) -> None:
+    print_section(f"RDAP / WHOIS: {data.get('domain')}")
+    if data.get("error"):
+        print(f"{RED}Error: {data['error']}{RESET}")
+        return
+    print(f"  Registrar  : {CYAN}{data.get('registrar')}{RESET}")
+    print(f"  Registered : {data.get('registered')} | Expires: {data.get('expires')}")
+    if data.get("status"):
+        print(f"  Status     : {', '.join(data['status'][:4])}")
+    if data.get("nameservers"):
+        print(f"  Nameservers: {', '.join(data['nameservers'])}")
+
+
+def print_tech_report(data: Dict[str, Any]) -> None:
+    print_section(f"TECH STACK: {data.get('url')}")
+    if data.get("error"):
+        print(f"{RED}Error: {data['error']}{RESET}")
+        return
+    techs = data.get("technologies", [])
+    if not techs:
+        print(f"  {DIM}No specific technologies fingerprinted.{RESET}")
+        return
+    for t in techs:
+        print(f"  {GREEN}[FOUND]{RESET} {t['name']:<22} {CYAN}({t['category']}){RESET} {DIM}- {t['evidence']}{RESET}")
+
+
+def print_paths_report(data: Dict[str, Any]) -> None:
+    print_section(f"PATH RECON: {data.get('url')}")
+    findings = data.get("findings", [])
+    print(f"  Checked {data.get('checked_count', 0)} endpoints | Interesting/Found: {GREEN}{len(findings)}{RESET}")
+    for f in findings:
+        col = GREEN if f["status"] == 200 else YELLOW
+        print(f"  {col}[{f['status']}]{RESET} {f['path']:<26} {DIM}({f['size']} bytes){RESET}")
