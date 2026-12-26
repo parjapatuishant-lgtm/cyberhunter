@@ -17,12 +17,12 @@ RESET = "\033[0m"
 def print_banner() -> None:
     print(
         f"""{CYAN}{BOLD}
-   ______      __              __  __            __
-  / ____/_  __/ /_  ___  _____/ / / /_  ______  / /____  _____
- / /   / / / / __ \\/ _ \\/ ___/ /_/ / / / / __ \\/ __/ _ \\/ ___/
-/ /___/ /_/ / /_/ /  __/ /  / __  / /_/ / / / / /_/  __/ /
-\\____/\\__, /_.___/\\___/_/  /_/ /_/\\__,_/_/ /_/\\__/\\___/_/
-     /____/   Authorized Security & Recon Scanner v1.0
+    ____     __                __     __  __            __
+   /  _/____/ /_  ____ _____  / /_   / / / /_  ______  / /____  _____
+   / // ___/ __ \\/ __ `/ __ \\/ __/  / /_/ / / / / __ \\/ __/ _ \\/ ___/
+ _/ /(__  ) / / / /_/ / / / / /_   / __  / /_/ / / / / /_/  __/ /
+/___/____/_/ /_/\\__,_/_/ /_/\\__/  /_/ /_/\\__,_/_/ /_/\\__/\\___/_/
+    Ishant Hunter — Authorized Security & Recon Scanner v1.0
 {RESET}{DIM}[!] Use only on targets you own or have explicit written authorization to test.{RESET}\n"""
     )
 
@@ -110,7 +110,7 @@ def save_html_report(report: Dict[str, Any], path: str) -> None:
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>CyberHunter Report — {target}</title>
+<title>Ishant Hunter Report — {target}</title>
 <style>
   body {{ font-family: system-ui, sans-serif; background: #0b1120; color: #e2e8f0; margin: 0; padding: 32px; }}
   .container {{ max-width: 960px; margin: 0 auto; }}
@@ -121,7 +121,7 @@ def save_html_report(report: Dict[str, Any], path: str) -> None:
 </head>
 <body>
   <div class="container">
-    <h1>CyberHunter Security Report</h1>
+    <h1>Ishant Hunter Security Report</h1>
     <div class="meta">Target: <strong>{target}</strong> &bull; Generated: {ts}</div>
     <pre>{pretty_json}</pre>
   </div>

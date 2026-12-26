@@ -1,6 +1,6 @@
-# CyberHunter
+# Ishant Hunter (CyberHunter)
 
-**CyberHunter** is a fast, zero-dependency Python CLI security & reconnaissance scanner designed for **authorized security assessments, bug bounty recon, and defensive auditing**.
+**Ishant Hunter** is a fast, zero-dependency Python CLI security & reconnaissance scanner designed for **authorized security assessments, bug bounty recon, and defensive auditing**. Both `ishanthunter` and `cyberhunter` CLI commands are supported.
 
 > **Disclaimer**: Use CyberHunter only on systems you own or have explicit written authorization to test.
 

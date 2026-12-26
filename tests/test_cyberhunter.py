@@ -65,7 +65,7 @@ class TestCyberHunter(unittest.TestCase):
             save_json_report(sample, str(jpath))
             save_html_report(sample, str(hpath))
             self.assertTrue(json.loads(jpath.read_text())["results"]["ok"])
-            self.assertIn("CyberHunter Security Report", hpath.read_text())
+            self.assertIn("Ishant Hunter Security Report", hpath.read_text())
 
 
 if __name__ == "__main__":

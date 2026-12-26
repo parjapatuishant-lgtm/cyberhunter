@@ -31,8 +31,8 @@ def _extract_host(target: str) -> str:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="cyberhunter",
-        description="CyberHunter — Authorized CLI Security & Recon Scanner",
+        prog="ishanthunter",
+        description="Ishant Hunter — Authorized CLI Security & Recon Scanner",
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
 
