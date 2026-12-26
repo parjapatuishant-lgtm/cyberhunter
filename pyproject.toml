@@ -12,7 +12,6 @@ license = {text = "MIT"}
 dependencies = []
 
 [project.scripts]
-ishanthunter = "cyberhunter.cli:main"
 cyberhunter = "cyberhunter.cli:main"
 
 [tool.setuptools.packages.find]

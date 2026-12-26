@@ -25,8 +25,8 @@ source .venv/bin/activate
 pip install -e .
 
 # Run Ishant Hunter
-ishanthunter --help
-ishanthunter scan example.com
+cyberhunter --help
+cyberhunter scan example.com
 ```
 Or run directly without installing (inside the `cyberhunter` root folder):
 ```bash
@@ -44,8 +44,8 @@ python -m venv .venv
 python -m pip install -e .
 
 # Run Ishant Hunter
-ishanthunter --help
-ishanthunter scan example.com
+cyberhunter --help
+cyberhunter scan example.com
 ```
 *(In Windows CMD, activate with `.venv\Scripts\activate.bat` instead of `Activate.ps1`.)*
 
@@ -57,20 +57,20 @@ python -m cyberhunter scan example.com
 ## Usage Examples
 ```bash
 # Full authorized recon & audit
-ishanthunter scan example.com --html report.html --json report.json
+cyberhunter scan example.com --html report.html --json report.json
 
 # Full scan including passive subdomain discovery
-ishanthunter scan example.com --subdomains
+cyberhunter scan example.com --subdomains
 
 # Custom port range scan
-ishanthunter ports scanme.nmap.org --ports 22,80,443,8000-8100
+cyberhunter ports scanme.nmap.org --ports 22,80,443,8000-8100
 
 # Audit HTTP security headers
-ishanthunter headers https://example.com
+cyberhunter headers https://example.com
 
 # Audit SSL/TLS certificate
-ishanthunter ssl example.com
+cyberhunter ssl example.com
 
 # Check DNS & SPF/DMARC email posture
-ishanthunter dns example.com
+cyberhunter dns example.com
 ```
