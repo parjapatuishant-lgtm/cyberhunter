@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cyberhunter"
+version = "1.0.0"
+description = "Authorized CLI Security & Recon Scanner for Port, SSL/TLS, HTTP Headers, DNS, and Passive Subdomain Auditing"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+
+[project.scripts]
+cyberhunter = "cyberhunter.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cyberhunter*"]
