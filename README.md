@@ -12,34 +12,65 @@
 - **Passive Subdomain Hunter (`subdomains`)**: Discovers subdomains via Certificate Transparency (`crt.sh`) and verifies live DNS resolution concurrently.
 - **JSON & HTML Reports**: Export any scan with `--json report.json` or `--html report.html`.
 
-## Installation
+## Installation & How to Run
+
+### Linux / macOS / Kali / Termux
 ```bash
 git clone https://github.com/parjapatuishant-lgtm/cyberhunter.git
 cd cyberhunter
+
+# Virtual environment setup (recommended on Ubuntu/Kali/Debian)
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -e .
+
+# Run Ishant Hunter
+ishanthunter --help
+ishanthunter scan example.com
 ```
-Or run directly without installing:
+Or run directly without installing (inside the `cyberhunter` root folder):
 ```bash
-python3 -m cyberhunter --help
+python3 -m cyberhunter scan example.com
+```
+
+### Windows (PowerShell / CMD)
+```powershell
+git clone https://github.com/parjapatuishant-lgtm/cyberhunter.git
+cd cyberhunter
+
+# Virtual environment setup (PowerShell)
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -e .
+
+# Run Ishant Hunter
+ishanthunter --help
+ishanthunter scan example.com
+```
+*(In Windows CMD, activate with `.venv\Scripts\activate.bat` instead of `Activate.ps1`.)*
+
+Or run directly without installing (inside the `cyberhunter` root folder):
+```powershell
+python -m cyberhunter scan example.com
 ```
 
 ## Usage Examples
 ```bash
 # Full authorized recon & audit
-cyberhunter scan example.com --html report.html --json report.json
+ishanthunter scan example.com --html report.html --json report.json
 
 # Full scan including passive subdomain discovery
-cyberhunter scan example.com --subdomains
+ishanthunter scan example.com --subdomains
 
 # Custom port range scan
-cyberhunter ports scanme.nmap.org --ports 22,80,443,8000-8100
+ishanthunter ports scanme.nmap.org --ports 22,80,443,8000-8100
 
 # Audit HTTP security headers
-cyberhunter headers https://example.com
+ishanthunter headers https://example.com
 
 # Audit SSL/TLS certificate
-cyberhunter ssl example.com
+ishanthunter ssl example.com
 
 # Check DNS & SPF/DMARC email posture
-cyberhunter dns example.com
+ishanthunter dns example.com
 ```
