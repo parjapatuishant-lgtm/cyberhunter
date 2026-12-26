@@ -4,6 +4,12 @@
 
 > **Disclaimer**: Use CyberHunter only on systems you own or have explicit written authorization to test.
 
+## Documentation (Wiki)
+- [Wiki Home](docs/Home.md)
+- [Installation Guide (Linux & Windows)](docs/Installation.md)
+- [Commands & Modules Reference](docs/Commands-and-Modules.md)
+- [Security Grading & Reports](docs/Reports-and-Scoring.md)
+
 ## Features
 - **Concurrent TCP Port Scanner (`ports`)**: Fast multi-threaded port scanning with banner grabbing and service detection.
 - **SSL/TLS Auditor (`ssl`)**: Inspects TLS protocol version, cipher suite, certificate issuer, SANs, and expiration warnings.
